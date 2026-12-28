@@ -1,0 +1,53 @@
+id: bom-2026.12
+version: "2026.12"
+status: candidate
+date: "2026-12-28"
+pins:
+  - repo: https://github.com/cautonwong/EdgeC
+    commit: f43a915b5ead555afba2c530953f53d60f949c8a
+    role: linux-ecosystem-source
+components:
+  - cbb: cbb-foundation-codec
+    version: "2026.12"
+    commit: f43a915b5ead555afba2c530953f53d60f949c8a
+overrides: []
+verification:
+  - check: EdgeC main pin 回读
+    result: pass
+    evidence: >-
+      2026-12-28 fetch origin main 回读为
+      f43a915b5ead555afba2c530953f53d60f949c8a
+      (Merge pull request #657 from cautonwong/stage4/catalog-channel)
+    date: "2026-12-28"
+  - check: EdgeC stage4 合入前本地守卫
+    result: pass
+    evidence: >-
+      Stage 4 进展记录 (2026-12-28): guard selftest 全量 rc=0 (A/B 各跑)、
+      parity 绿、run_checks ALL PASSED; 该记录对应合入 #657 前的 stage4 分支,
+      不是 f43a915b 本身的 CI 结论
+    date: "2026-12-28"
+  - check: EdgeC f43a915b GitHub CI check-runs
+    result: fail
+    evidence: >-
+      2026-12-28 PAT 认证查询 check-runs 共 19 项: 10 success
+      (x86_64_release/x86_64_trimmed/arm64/WebUI Acceptance/Formal Verification/
+      Analyze x4/CI Tier Planner)、4 failure (Build & Test x86_64、
+      x86_64_asan、x86_64_tsan、x86_64_ubsan)、5 skipped。
+      CI 未全绿, 本 BOM 保持 candidate, 不得按已发布组合引用
+    date: "2026-12-28"
+  - check: module-registry verify_registry.py
+    result: pass
+    evidence: >-
+      2026-12-28 本地全绿: verify_registry.py OK; --selftest 6 例全 PASS
+      (clean + 过期 override/私有 URL/license 白名单/短 commit/未知组件 5 负例);
+      sync_fallback.py --selftest PASS, manifest dry-run 解析正确
+    date: "2026-12-28"
+  - check: hx init/update 真实同步
+    result: unknown
+    evidence: >-
+      本机无 cargo, hx 未构建未实跑; 已提供 ci/sync_fallback.py 兜底并自测,
+      hx 验证待工具链就绪后补记, 在此之前 BOM 保持 candidate
+    date: "2026-12-28"
+notes: >-
+  Phase 0 首期联合 BOM, status=candidate 如实: 只钉 EdgeC main 与
+  cbb-foundation-codec 一条组件; modular-001 冻结, MCU 面不入本期。

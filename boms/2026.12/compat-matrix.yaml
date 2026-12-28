@@ -1,0 +1,19 @@
+bom: bom-2026.12
+version: "2026.12"
+date: "2026-12-28"
+# Phase 0 只声明如实状态：linux 面 candidate（未做发布级台架验证），
+# mcu 面因 modular-001 冻结为 not-applicable，不冒充兼容。
+targets:
+  - target: target-linux-x64
+    kind: linux
+    arch: x86_64
+    status: candidate
+    components:
+      - cbb: cbb-foundation-codec
+        status: candidate
+  - target: target-mcu-generic
+    kind: mcu
+    arch: generic
+    status: not-applicable
+    notes: modular-001 冻结期不登记 MCU 兼容结论
+    components: []

@@ -1,0 +1,20 @@
+id: cbb-foundation-codec
+name: EdgeC foundation codec layer
+kind: shared
+description: >-
+  EdgeC foundation/include 下的协议 codec 与端口头（can/dlms/dlt645/dlt698/
+  iec101/iec104/modbus/ydt1363 codec、edge_crc16、edge_tlv、net_buf 等），
+  作为双生态共享层的首条登记 CBB；源码留在 EdgeC，本账本只钉 commit。
+license: Apache-2.0
+source:
+  repo: https://github.com/cautonwong/EdgeC
+  path: foundation
+provides:
+  - protocol-codecs
+  - foundation-ports
+requires: []
+releases:
+  - version: "2026.12"
+    commit: f43a915b5ead555afba2c530953f53d60f949c8a
+    status: candidate
+    date: "2026-12-28"

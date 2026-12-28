@@ -1,0 +1,161 @@
+{
+  "$id": "https://github.com/cautonwong/module-registry/schemas/bom.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "components": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cbb": {
+            "pattern": "^cbb-[a-z0-9-]+$",
+            "type": "string"
+          },
+          "commit": {
+            "pattern": "^[0-9a-f]{40}$",
+            "type": "string"
+          },
+          "version": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "cbb",
+          "version",
+          "commit"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "date": {
+      "format": "date",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^bom-[0-9]{4}\\.[0-9]{2}$",
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "overrides": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cbb": {
+            "pattern": "^cbb-[a-z0-9-]+$",
+            "type": "string"
+          },
+          "expires": {
+            "format": "date",
+            "type": "string"
+          },
+          "owner": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "reason": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "cbb",
+          "reason",
+          "expires",
+          "owner"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "pins": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "commit": {
+            "pattern": "^[0-9a-f]{40}$",
+            "type": "string"
+          },
+          "repo": {
+            "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+            "type": "string"
+          },
+          "role": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo",
+          "commit",
+          "role"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "released",
+        "deprecated"
+      ],
+      "type": "string"
+    },
+    "verification": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "check": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "evidence": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "check",
+          "result",
+          "evidence",
+          "date"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "version": {
+      "pattern": "^[0-9]{4}\\.[0-9]{2}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "status",
+    "date",
+    "pins",
+    "components",
+    "verification"
+  ],
+  "title": "Joint BOM",
+  "type": "object"
+}

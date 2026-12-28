@@ -1,0 +1,47 @@
+{
+  "$id": "https://github.com/cautonwong/module-registry/schemas/target.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "arch": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^target-[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "linux",
+        "mcu"
+      ],
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "os": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "supported",
+        "deprecated"
+      ],
+      "type": "string"
+    },
+    "toolchain": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "arch",
+    "status"
+  ],
+  "title": "Target definition",
+  "type": "object"
+}
