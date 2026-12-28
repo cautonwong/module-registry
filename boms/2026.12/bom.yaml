@@ -40,7 +40,8 @@ verification:
     evidence: >-
       2026-12-28 本地全绿: verify_registry.py OK; --selftest 6 例全 PASS
       (clean + 过期 override/私有 URL/license 白名单/短 commit/未知组件 5 负例);
-      sync_fallback.py --selftest PASS, manifest dry-run 解析正确
+      sync_fallback.py --selftest PASS, manifest dry-run 解析正确;
+      GitHub Actions ci run 52307719294 completed success (2026-12-28)
     date: "2026-12-28"
   - check: hx init/update 真实同步
     result: unknown
