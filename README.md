@@ -38,7 +38,7 @@ python3 ci/verify_registry.py --selftest
 
 ## 同步（hx / 兜底）
 
-首选 hx（west 形态：`hx init` / `hx update` 按 manifest 拉取并锁定）。
+首选 hx（west 形态：`hx init -m https://github.com/cautonwong/module-registry --mf examples/manifest.yml <ws>` 后在 ws 内 `hx sync` 按 manifest 拉取并写 `hx.lock`；`hx sync` 见 eureka PR #4，未合入前可用 `hx update` + `hx manifest --freeze` 等价锁定）。
 hx 不可用时用兜底脚本，语义等价于 manifest 解析 + sync + 锁定：
 
 ```sh

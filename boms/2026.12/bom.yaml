@@ -46,11 +46,50 @@ verification:
       sync_fallback.py --selftest PASS, manifest dry-run 解析正确;
       GitHub Actions ci run 52307719294 completed success (2026-12-28)
     date: "2026-12-28"
-  - check: hx init/update 真实同步
-    result: unknown
+  - check: hx 构建与测试 (eureka 3204d69)
+    result: pass
     evidence: >-
-      本机无 cargo, hx 未构建未实跑; 已提供 ci/sync_fallback.py 兜底并自测,
-      hx 验证待工具链就绪后补记, 在此之前 BOM 保持 candidate
+      2026-12-28 cargo 1.101 release 构建成功 (3m52s, hx 4.4MB,
+      West version v1.5.99); cargo test --release 全绿
+      (app-cases/git e2e/schema_cli 等, sync 补丁后 17 tests)。
+      子命令: init/update/list/manifest/compare/diff/status/forall/
+      grep/config/topdir/help/selfupdate + hx 扩展 schema/modules;
+      无 build 子命令 (west build 属扩展命令, hx 未内置)
+    date: "2026-12-28"
+  - check: hx manifest 解析 + sync 拉取 + hx.lock 源码级复现
+    result: pass
+    evidence: >-
+      2026-12-28 实跑: 原 examples/manifest.yml 被 hx 拒绝
+      (self.path 与 module-registry project 同 path, duplicate path),
+      已修正为 manifest 仓不自列 project, 修正版 manifest --validate 通过;
+      init/update 按钉版拉取 EdgeC f43a915b 成功 (本地 remote 镜像,
+      https init 克隆账本仓亦成功), manifest --freeze 锁定完整 commit;
+      两次独立 sync 的 EdgeC HEAD 与 ls-files 哈希一致, 源码级复现成立。
+      hx 原无 sync/hx.lock, 已在 eureka PR #4 补 hx sync (update +
+      写 hx.lock, 与 ci/sync_fallback.py 格式兼容) 并实跑验证,
+      PR 未合入待 Gemini 复审, 合入前 hx.lock 仍可由 freeze/兜底脚本产出
+    date: "2026-12-28"
+  - check: hx schema 对 EdgeC IEMS 真实映射 validate/gen/verify
+    result: pass
+    evidence: >-
+      2026-12-28 对 EdgeC f43a915b targets/iems/mappings/
+      iems_modbus_mapping.yaml (20 点) 及 profiles 3 份映射:
+      validate 全过; gen 产物与仓内已提交
+      targets/iems/generated/iems_modbus_mapping_gen.h 逐字节一致;
+      verify --strict-stale 对新生成与已提交目录均过;
+      篡改头文件 verify 报 DRIFT rc=1, 重复 handle validate rc=1;
+      生成头 gcc -std=c11 -Wall -Wextra -Werror 编译运行 entries=20;
+      schema self-check 24 fixtures 过
+    date: "2026-12-28"
+  - check: hx 驱动 EdgeC 构建 + EdgeC CI 内 sync (Phase 0 出口)
+    result: fail
+    evidence: >-
+      2026-12-28 未达 #647 Phase 0 出口: hx 无 build 子命令,
+      本次未以 hx 驱动 EdgeC 全量构建 (仅生成头 gcc 编译);
+      sync/lock 为本机实跑, 未进 EdgeC CI; hx sync 在 eureka PR #4
+      未合入; CBB 求解/product.yaml/菱形拦截/sparse-checkout/
+      platform 隔离等 #647 目标能力 hx 均未实现 (现为 west 形态 +
+      schema 编译器)。BOM 保持 candidate
     date: "2026-12-28"
 notes: >-
   Phase 0 首期联合 BOM, status=candidate 如实: 只钉 EdgeC main 与

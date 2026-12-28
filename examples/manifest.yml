@@ -1,14 +1,14 @@
-# west/hx 形态 manifest 示例：module-registry（账本）+ EdgeC（源码）
-# revision 钉完整 commit，与 boms/2026.12/bom.yaml 一致。
+# west/hx 形态 manifest 示例：module-registry（账本，manifest 仓本身）+ EdgeC（源码）
+# 用法: hx init -m https://github.com/cautonwong/module-registry --mf examples/manifest.yml <ws>
+#       cd <ws> && hx sync   # 拉取 EdgeC 并写 hx.lock
+# 注意: manifest 仓本身不能再列为同 path 的 project (west/hx 报 duplicate path,
+# 2026-12-28 hx 实测发现并修正); 账本仓 commit 由 init 克隆的 HEAD 记录。
+# EdgeC revision 钉完整 commit，与 boms/2026.12/bom.yaml 一致。
 manifest:
   remotes:
     - name: cautonwong
       url-base: https://github.com/cautonwong
   projects:
-    - name: module-registry
-      remote: cautonwong
-      revision: main
-      path: module-registry
     - name: EdgeC
       remote: cautonwong
       revision: f43a915b5ead555afba2c530953f53d60f949c8a
