@@ -1,0 +1,24 @@
+id: cbb-edge-dcu
+name: EdgeC DCU product line (DL/T 698.45 data concentrator)
+kind: linux
+description: >-
+  EdgeC 首个产品线 DCU：targets/dcu 装配（698.45 北向从站、514-OI 目录
+  全覆盖、150 项 Class 20 ACL、验收向量集与装配 Profile）。不拆仓，
+  源码留在 EdgeC，本账本只钉 commit；覆盖口径见 EdgeC
+  docs/design/DCU_698_COVERAGE_AUDIT.md。HW_GATED 控制/ESAM 未接线，
+  不宣称可用。
+license: Apache-2.0
+source:
+  repo: https://github.com/cautonwong/EdgeC
+  path: targets/dcu
+provides:
+  - dcu-product
+  - dlt698-45-server
+  - dcu-acceptance-vectors
+requires:
+  - cbb-foundation-codec
+releases:
+  - version: "2026.12"
+    commit: f43a915b5ead555afba2c530953f53d60f949c8a
+    status: candidate
+    date: "2026-12-28"
