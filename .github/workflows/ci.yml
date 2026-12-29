@@ -16,3 +16,28 @@ jobs:
       - run: python3 ci/verify_registry.py --selftest
       - run: python3 ci/sync_fallback.py --selftest
       - run: python3 ci/sync_fallback.py --manifest examples/manifest.yml --workspace /tmp/ws --dry-run
+  hx-cbb-resolve:
+    # hx 工具钉 eureka bf83586b (hx build + hx cbb resolve 合入点);
+    # 升级 hx 时改此 ref 与 boms/2026.12/bom.yaml 的 verification 记录。
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout eureka (hx) at pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: cautonwong/eureka
+          ref: bf83586b267122bbcd44a12e6b2084cb216667d2
+          path: .eureka-hx
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            .eureka-hx/rust/app/target
+          key: hx-bf83586b-${{ hashFiles('.eureka-hx/rust/app/Cargo.lock') }}
+      - name: Build hx
+        run: cargo build --release --locked --manifest-path .eureka-hx/rust/app/Cargo.toml
+      - name: hx cbb resolve (real ledger + diamond/expired negatives)
+        run: bash ci/hx_cbb_check.sh .eureka-hx/rust/app/target/release/hx .

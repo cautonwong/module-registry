@@ -4,15 +4,15 @@ status: released
 date: "2026-12-29"
 pins:
   - repo: https://github.com/cautonwong/EdgeC
-    commit: 524e3420ebf135590bd918e51ddd195cedc87d52
+    commit: bb130610cdc4b961eac1d3680ed2e965dea63d3c
     role: linux-ecosystem-source
 components:
   - cbb: cbb-foundation-codec
     version: "2026.12"
-    commit: 524e3420ebf135590bd918e51ddd195cedc87d52
+    commit: bb130610cdc4b961eac1d3680ed2e965dea63d3c
   - cbb: cbb-edge-dcu
     version: "2026.12"
-    commit: 524e3420ebf135590bd918e51ddd195cedc87d52
+    commit: bb130610cdc4b961eac1d3680ed2e965dea63d3c
 overrides: []
 verification:
   - check: EdgeC main pin 回读
@@ -91,7 +91,11 @@ verification:
       sync/lock 为本机实跑, 未进 EdgeC CI; hx sync 在 eureka PR #4
       未合入; CBB 求解/product.yaml/菱形拦截/sparse-checkout/
       platform 隔离等 #647 目标能力 hx 均未实现 (现为 west 形态 +
-      schema 编译器)。BOM 保持 candidate
+      schema 编译器)。BOM 保持 candidate。
+      【部分已被覆盖】hx build/hx cbb resolve/菱形拦截已合入 eureka
+      bf83586b 并进本仓 CI (见下方 2026-12-29 记录);
+      sparse-checkout/platform 隔离/product.yaml 等仍未在本账本核实,
+      不宣称 Phase 0 出口全达, 本条保留作历史
     date: "2026-12-28"
   - check: EdgeC main 524e3420 全量 CI + 合并序列 (2026-12-29)
     result: pass
@@ -112,7 +116,34 @@ verification:
       Phase 0 出口仍未全达: hx 无 build、未进 EdgeC CI、CBB 求解等
       未实现, 见上方 fail 记录, 不因 BOM released 而宣称达成
     date: "2026-12-29"
+  - check: EdgeC main bb130610 repin 回读 + CI check-runs
+    result: pass
+    evidence: >-
+      2026-12-29 repin: ls-remote 回读 EdgeC main 为
+      bb130610cdc4b961eac1d3680ed2e965dea63d3c (hx 入 EdgeC CI 的合入点),
+      BOM pin 与 cbb-foundation-codec/cbb-edge-dcu 两条组件 release、
+      compat-matrix、examples/manifest.yml 同步钉此 commit, date 2026-12-29;
+      该 commit check-runs 共 19 项: 15 success、4 skipped、0 failure。
+      上方 524e3420 记录为上一钉版历史, 已被本条取代
+    date: "2026-12-29"
+  - check: hx 工具版本 eureka bf83586b + hx cbb resolve 本地验证
+    result: pass
+    evidence: >-
+      hx 工具钉 eureka main bf83586b267122bbcd44a12e6b2084cb216667d2
+      (PR #5 合入 hx build + hx cbb resolve); bom schema 无工具版本字段,
+      故记于本 verification 与 notes, 不改 schema 词表, CI 同钉此 commit
+      构建 hx。2026-12-29 本地 cargo build --release --locked 构建成功,
+      ci/hx_cbb_check.sh 对真账本 resolve 解出 cbb-edge-dcu +
+      cbb-foundation-codec (均 2026.12 @ bb130610), 临时 fixture 菱形依赖
+      (cbb-edge-dcu requires cbb-foundation-codec@<2026.12 对 BOM 钉版)
+      硬阻断、overrides 过期 (expires 2020-01-01) 红, 均 rc=1 且报错命中;
+      verify_registry.py OK、--selftest 6/6 PASS。本条为本地验证,
+      GitHub Actions 运行结果以 CI 回读为准, 不在此预写
+    date: "2026-12-29"
 notes: >-
-  Phase 0 首期联合 BOM, 2026-12-29 签 verified (schema 状态 released): 钉 EdgeC main
-  524e3420 与 cbb-foundation-codec/cbb-edge-dcu 两条组件;
+  Phase 0 首期联合 BOM, 2026-12-29 签 verified (schema 状态 released),
+  同日 repin 至 EdgeC main bb130610cdc4b961eac1d3680ed2e965dea63d3c:
+  钉 cbb-foundation-codec/cbb-edge-dcu 两条组件 (2026.12);
+  hx 工具钉 eureka bf83586b267122bbcd44a12e6b2084cb216667d2
+  (schema 无工具版本字段, 记于此与 verification);
   modular-001 冻结, MCU 面不入本期; Phase 0 出口未全达如实保留。

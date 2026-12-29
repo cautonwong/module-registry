@@ -16,6 +16,7 @@ modular-001 已冻结，不在本账本登记新条目；当前登记面为 Edge
 - `boms/<yyyy.mm>/bom.yaml` — 联合 BOM：钉仓库 commit + CBB 版本 + 验证记录
 - `boms/<yyyy.mm>/compat-matrix.yaml` — 该期 BOM 与 target 的兼容矩阵
 - `ci/verify_registry.py` — 账本校验（schema / 私有 URL 零泄漏 / overrides 过期红 / license 白名单），`--selftest` 含负例
+- `ci/hx_cbb_check.sh` — hx cbb resolve 检查：真账本正例 + 菱形依赖硬阻断 / overrides 过期负例（临时 fixture）
 - `ci/sync_fallback.py` — hx 不可用时的最小 manifest sync 兜底（west 形态 manifest，产出 `hx.lock` 等价锁定文件）
 - `examples/manifest.yml` — west/hx 形态 manifest 示例（module-registry + EdgeC）
 
@@ -38,7 +39,7 @@ python3 ci/verify_registry.py --selftest
 
 ## 同步（hx / 兜底）
 
-首选 hx（west 形态：`hx init -m https://github.com/cautonwong/module-registry --mf examples/manifest.yml <ws>` 后在 ws 内 `hx sync` 按 manifest 拉取并写 `hx.lock`；`hx sync` 见 eureka PR #4，未合入前可用 `hx update` + `hx manifest --freeze` 等价锁定）。
+首选 hx（west 形态：`hx init -m https://github.com/cautonwong/module-registry --mf examples/manifest.yml <ws>` 后在 ws 内 `hx sync` 按 manifest 拉取并写 `hx.lock`；`hx sync` / `hx build` / `hx cbb resolve` 已合入 eureka main bf83586b，CI 钉此版构建 hx 并对真账本跑 `hx cbb resolve --bom 2026.12`）。
 hx 不可用时用兜底脚本，语义等价于 manifest 解析 + sync + 锁定：
 
 ```sh
