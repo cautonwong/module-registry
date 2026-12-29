@@ -1,7 +1,7 @@
 bom: bom-2026.12
 version: "2026.12"
 date: "2026-12-29"
-# linux 面与 bom.yaml 的 released 口径一致（EdgeC bb130610 全量 CI 绿 (15 success/4 skipped/0 failure)，
+# linux 面与 bom.yaml 的 released 口径一致（EdgeC 845cf571 全量 CI 绿 (16 success/3 skipped/0 failure)，
 # 2026-12-29 签发）：target 按 target schema 词表记 supported（该 schema
 # 无 released，顶级为 supported），组件按 cbb 词表记 released；
 # mcu 面因 modular-001 冻结为 not-applicable，不冒充兼容。
@@ -10,7 +10,7 @@ targets:
     kind: linux
     arch: x86_64
     status: supported
-    notes: BOM 2026.12 released（钉 EdgeC bb130610）；target schema 状态 supported
+    notes: BOM 2026.12 released（钉 EdgeC 845cf571）；target schema 状态 supported
     components:
       - cbb: cbb-foundation-codec
         status: released

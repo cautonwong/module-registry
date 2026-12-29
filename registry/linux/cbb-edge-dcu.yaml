@@ -19,6 +19,6 @@ requires:
   - cbb-foundation-codec
 releases:
   - version: "2026.12"
-    commit: bb130610cdc4b961eac1d3680ed2e965dea63d3c
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
     status: released
     date: "2026-12-29"

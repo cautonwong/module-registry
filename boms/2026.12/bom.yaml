@@ -4,15 +4,15 @@ status: released
 date: "2026-12-29"
 pins:
   - repo: https://github.com/cautonwong/EdgeC
-    commit: bb130610cdc4b961eac1d3680ed2e965dea63d3c
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
     role: linux-ecosystem-source
 components:
   - cbb: cbb-foundation-codec
     version: "2026.12"
-    commit: bb130610cdc4b961eac1d3680ed2e965dea63d3c
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
   - cbb: cbb-edge-dcu
     version: "2026.12"
-    commit: bb130610cdc4b961eac1d3680ed2e965dea63d3c
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
 overrides: []
 verification:
   - check: EdgeC main pin 回读
@@ -140,9 +140,21 @@ verification:
       verify_registry.py OK、--selftest 6/6 PASS。本条为本地验证,
       GitHub Actions 运行结果以 CI 回读为准, 不在此预写
     date: "2026-12-29"
+  - check: EdgeC main 845cf571 repin 回读 + CI check-runs
+    result: pass
+    evidence: >-
+      2026-12-29 repin: #662 合入 main 6fa6ad6e、#663 合入 b04b94ff,
+      复审两条非阻塞备注经 PR #664 落地 (组合无功默认配置前提 +
+      C=3..6 旧错标修正与 check_obis_reactive_labels 守卫) 合入
+      845cf571e9aa1b03da105a2502b761253c796122; main push CI
+      EdgeOS CI/CD Pipeline 与 CodeQL 均 completed success,
+      check-runs 19 项: 16 success、3 skipped、0 failure。
+      BOM pin 与两组件 release、compat-matrix、examples/manifest.yml
+      同步钉此 commit; 上方 bb130610 记录为上一钉版历史, 已被本条取代
+    date: "2026-12-29"
 notes: >-
   Phase 0 首期联合 BOM, 2026-12-29 签 verified (schema 状态 released),
-  同日 repin 至 EdgeC main bb130610cdc4b961eac1d3680ed2e965dea63d3c:
+  同日 repin 至 EdgeC main 845cf571e9aa1b03da105a2502b761253c796122:
   钉 cbb-foundation-codec/cbb-edge-dcu 两条组件 (2026.12);
   hx 工具钉 eureka bf83586b267122bbcd44a12e6b2084cb216667d2
   (schema 无工具版本字段, 记于此与 verification);
