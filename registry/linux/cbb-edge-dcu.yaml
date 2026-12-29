@@ -23,6 +23,6 @@ requires:
   - cbb-edge-assembly
 releases:
   - version: "2026.12"
-    commit: 845cf571e9aa1b03da105a2502b761253c796122
+    commit: cfb623c5910d63dba61c50f9381ddeb24f116e97
     status: released
     date: "2026-12-29"
