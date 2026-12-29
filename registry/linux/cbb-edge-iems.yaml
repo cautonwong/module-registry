@@ -1,0 +1,29 @@
+id: cbb-edge-iems
+name: EdgeC IEMS product line (industrial energy management / BESS EMS)
+kind: linux
+description: >-
+  EdgeC IEMS 产品线：targets/iems 装配（工商业光储充微电网与储能能量
+  管理，BMS/PCS/防逆流/削峰填谷等策略，Modbus 点表由
+  mappings/iems_modbus_mapping.yaml 经 hx 生成校验）。装配闭包见
+  products/iems/product.yaml，与 DCU 共用同一组 components/infra；
+  不拆仓，源码留在 EdgeC，本账本只钉 commit。真机证据不在本账本
+  核实范围，不宣称真机可用。
+license: Apache-2.0
+source:
+  repo: https://github.com/cautonwong/EdgeC
+  path: targets/iems
+provides:
+  - iems-product
+  - bess-ems
+  - iems-modbus-mapping
+requires:
+  - cbb-foundation-codec
+  - cbb-domain-common
+  - cbb-edge-components
+  - cbb-edge-infra
+  - cbb-edge-assembly
+releases:
+  - version: "2026.12"
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
+    status: released
+    date: "2026-12-29"

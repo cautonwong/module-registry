@@ -1,0 +1,32 @@
+id: cbb-edge-infra
+name: EdgeC Linux infra adapters (platform/storage/drivers/ports)
+kind: linux
+description: >-
+  EdgeC infra/ Linux 适配层，粗粒度整层登记：core（edge_infra）、
+  platform（edge_linux_platform）、crypto（edge_infra_security）、
+  storage/sqlite_adapters、drivers（io_drivers/mqtt_transport）、
+  edge_ports、uds_rpc、datahub_bridges、iec104_transport、
+  mcp_industry 等。边界依据：products/dcu 与 products/iems 的
+  product.yaml infra 清单同源；infra CMake 直接链接 components 层
+  （edge_infra/edge_linux_platform/edge_sqlite_adapters 链接
+  edge_core，mqtt_transport 链接 edge_north，edge_port_adapters
+  链接 edge_core）与 foundation 层（edge_log/edge_netbuf/
+  edge_foundation），故 requires cbb-edge-components 与
+  cbb-foundation-codec。
+license: Apache-2.0
+source:
+  repo: https://github.com/cautonwong/EdgeC
+  path: infra
+provides:
+  - linux-platform-adapters
+  - sqlite-storage-adapters
+  - io-mqtt-drivers
+  - edge-port-adapters
+requires:
+  - cbb-foundation-codec
+  - cbb-edge-components
+releases:
+  - version: "2026.12"
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
+    status: released
+    date: "2026-12-29"

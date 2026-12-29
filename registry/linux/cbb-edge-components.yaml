@@ -1,0 +1,30 @@
+id: cbb-edge-components
+name: EdgeC shared component closure (core/runtime/io/north/session/api/mgmt/app-host/mcp/data-plane)
+kind: linux
+description: >-
+  EdgeC components/ 共享组件闭包，粗粒度整层登记、不按单个组件拆条：
+  edge_core/edge_runtime（component.meta subdomain=core）与
+  edge_io/edge_north/edge_session/edge_api/edge_mgmt/edge_app_host/
+  edge_mcp、data_plane（point_store/stream_ring）及 supporting 组件
+  （acq/control/event/paramset/time）。边界依据：products/dcu 与
+  products/iems 的 product.yaml 装配同一组 components；各组件
+  CMake 直接链接 foundation 层（edge_core 链接
+  edge_netbuf/edge_crypto/edge_log/edge_foundation，edge_io 与
+  edge_north 链接 edge_codec，edge_runtime 链接 edge_math/
+  edge_foundation），故 requires cbb-foundation-codec。
+license: Apache-2.0
+source:
+  repo: https://github.com/cautonwong/EdgeC
+  path: components
+provides:
+  - edge-core-runtime
+  - edge-io-north
+  - edge-data-plane
+  - edge-app-platform-components
+requires:
+  - cbb-foundation-codec
+releases:
+  - version: "2026.12"
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
+    status: released
+    date: "2026-12-29"

@@ -17,6 +17,10 @@ provides:
   - dcu-acceptance-vectors
 requires:
   - cbb-foundation-codec
+  - cbb-domain-common
+  - cbb-edge-components
+  - cbb-edge-infra
+  - cbb-edge-assembly
 releases:
   - version: "2026.12"
     commit: 845cf571e9aa1b03da105a2502b761253c796122

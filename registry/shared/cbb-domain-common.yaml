@@ -1,0 +1,23 @@
+id: cbb-domain-common
+name: EdgeC shared domain value objects
+kind: shared
+description: >-
+  EdgeC domain/common 纯域层：共享域值对象（value type、quality、
+  unit、control receipt，edge_domain_common）。纯 C11、仅标准库，
+  无框架/数据库/传输/协议依赖（domain/common/CMakeLists.txt 与
+  domain_common.h 明示），故 kind=shared、requires 为空；
+  dcu/iems/ftu/dtu 四个 product.yaml 的 domains 均含 common，
+  dcu_app_lib 与 iems_app_lib 均直接链接 edge_domain_common。
+license: Apache-2.0
+source:
+  repo: https://github.com/cautonwong/EdgeC
+  path: domain/common
+provides:
+  - domain-value-objects
+  - domain-quality-unit
+requires: []
+releases:
+  - version: "2026.12"
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
+    status: released
+    date: "2026-12-29"

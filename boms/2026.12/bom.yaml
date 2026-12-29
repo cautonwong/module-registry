@@ -13,6 +13,21 @@ components:
   - cbb: cbb-edge-dcu
     version: "2026.12"
     commit: 845cf571e9aa1b03da105a2502b761253c796122
+  - cbb: cbb-domain-common
+    version: "2026.12"
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
+  - cbb: cbb-edge-components
+    version: "2026.12"
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
+  - cbb: cbb-edge-infra
+    version: "2026.12"
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
+  - cbb: cbb-edge-assembly
+    version: "2026.12"
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
+  - cbb: cbb-edge-iems
+    version: "2026.12"
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
 overrides: []
 verification:
   - check: EdgeC main pin 回读
@@ -152,10 +167,30 @@ verification:
       BOM pin 与两组件 release、compat-matrix、examples/manifest.yml
       同步钉此 commit; 上方 bb130610 记录为上一钉版历史, 已被本条取代
     date: "2026-12-29"
+  - check: registry 扩充多 CBB 依赖图本地验证 (2026-12-29)
+    result: pass
+    evidence: >-
+      2026-12-29 补登 5 条 CBB (cbb-edge-iems/cbb-edge-components/
+      cbb-edge-infra/cbb-edge-assembly/cbb-domain-common), 与既有
+      cbb-foundation-codec/cbb-edge-dcu 共 7 条, 均 2026.12 released
+      @ 845cf571、Apache-2.0; 依赖边按 EdgeC 845cf571 的
+      products/*/product.yaml 装配闭包与各层 CMake
+      target_link_libraries 直接链接核定 (components->foundation,
+      infra->foundation+components, assembly->components+infra,
+      dcu/iems->foundation+domain-common+components+infra+assembly,
+      domain-common 纯 C11 无依赖)。本地 verify_registry.py OK、
+      --selftest 6/6 PASS; hx (eureka bf83586b) ci/hx_cbb_check.sh
+      真账本 resolve 解出 7 条 @ BOM pin, 菱形依赖与 overrides
+      过期负例均硬阻断 rc=1。compat-matrix linux 面同步 7 条
+      released。本条为本地验证, GitHub Actions 结果以 CI 回读为准,
+      不在此预写
+    date: "2026-12-29"
 notes: >-
   Phase 0 首期联合 BOM, 2026-12-29 签 verified (schema 状态 released),
   同日 repin 至 EdgeC main 845cf571e9aa1b03da105a2502b761253c796122:
-  钉 cbb-foundation-codec/cbb-edge-dcu 两条组件 (2026.12);
+  钉 7 条组件 (2026.12): cbb-foundation-codec/cbb-domain-common/
+  cbb-edge-components/cbb-edge-infra/cbb-edge-assembly/
+  cbb-edge-dcu/cbb-edge-iems, 依赖图见各 registry 条目 requires;
   hx 工具钉 eureka bf83586b267122bbcd44a12e6b2084cb216667d2
   (schema 无工具版本字段, 记于此与 verification);
   modular-001 冻结, MCU 面不入本期; Phase 0 出口未全达如实保留。

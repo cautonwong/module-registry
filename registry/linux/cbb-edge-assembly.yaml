@@ -1,0 +1,32 @@
+id: cbb-edge-assembly
+name: EdgeC shared product assembly (bootstrap/app-platform/product-skeleton)
+kind: linux
+description: >-
+  EdgeC targets/common 共享装配层：assembly（edge_bootstrap 组合根）、
+  app_platform（edge_app_platform_common）与 product_skeleton
+  （DCU/IEMS 同构产品骨架，boot/lifecycle 机制，无业务逻辑）。
+  边界依据：根 CMake 注释明示该共享装配包承载 DCU/IEMS 组合根与
+  模块 include 图，dcu_app_lib 与 iems_app_lib 均直接链接
+  edge_bootstrap/edge_app_platform_common/edge_product_skeleton；
+  本层 CMake 直接链接 components（edge_core/edge_north/
+  edge_point_store/edge_app_host_runtime）与 infra
+  （edge_infra/edge_sqlite_adapters/edge_linux_platform/
+  edge_io_drivers/edge_datahub_bridges/edge_port_adapters），
+  故 requires cbb-edge-components 与 cbb-edge-infra
+  （foundation 经两层传递，不重复直连登记）。
+license: Apache-2.0
+source:
+  repo: https://github.com/cautonwong/EdgeC
+  path: targets/common
+provides:
+  - product-composition-root
+  - app-platform-common
+  - product-skeleton
+requires:
+  - cbb-edge-components
+  - cbb-edge-infra
+releases:
+  - version: "2026.12"
+    commit: 845cf571e9aa1b03da105a2502b761253c796122
+    status: released
+    date: "2026-12-29"

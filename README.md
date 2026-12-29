@@ -10,8 +10,8 @@ modular-001 已冻结，不在本账本登记新条目；当前登记面为 Edge
 ## 布局
 
 - `schemas/` — `cbb` / `bom` / `target` 三套 JSON Schema（draft 2020-12）
-- `registry/shared/` — 跨生态共享 CBB（如 foundation codec）
-- `registry/linux/` — Linux 生态 CBB（占位）
+- `registry/shared/` — 跨生态共享 CBB（foundation codec、domain-common）
+- `registry/linux/` — Linux 生态 CBB（dcu/iems 产品线 + components/infra/assembly 整层）
 - `registry/mcu/` — MCU 生态 CBB（占位，modular-001 冻结期不登记）
 - `boms/<yyyy.mm>/bom.yaml` — 联合 BOM：钉仓库 commit + CBB 版本 + 验证记录
 - `boms/<yyyy.mm>/compat-matrix.yaml` — 该期 BOM 与 target 的兼容矩阵

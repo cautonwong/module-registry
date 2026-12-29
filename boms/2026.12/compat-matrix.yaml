@@ -16,6 +16,16 @@ targets:
         status: released
       - cbb: cbb-edge-dcu
         status: released
+      - cbb: cbb-domain-common
+        status: released
+      - cbb: cbb-edge-components
+        status: released
+      - cbb: cbb-edge-infra
+        status: released
+      - cbb: cbb-edge-assembly
+        status: released
+      - cbb: cbb-edge-iems
+        status: released
   - target: target-mcu-generic
     kind: mcu
     arch: generic
