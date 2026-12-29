@@ -1,18 +1,18 @@
 id: bom-2026.12
 version: "2026.12"
-status: candidate
+status: released
 date: "2026-12-28"
 pins:
   - repo: https://github.com/cautonwong/EdgeC
-    commit: f43a915b5ead555afba2c530953f53d60f949c8a
+    commit: 524e3420ebf135590bd918e51ddd195cedc87d52
     role: linux-ecosystem-source
 components:
   - cbb: cbb-foundation-codec
     version: "2026.12"
-    commit: f43a915b5ead555afba2c530953f53d60f949c8a
+    commit: 524e3420ebf135590bd918e51ddd195cedc87d52
   - cbb: cbb-edge-dcu
     version: "2026.12"
-    commit: f43a915b5ead555afba2c530953f53d60f949c8a
+    commit: 524e3420ebf135590bd918e51ddd195cedc87d52
 overrides: []
 verification:
   - check: EdgeC main pin 回读
@@ -91,6 +91,26 @@ verification:
       platform 隔离等 #647 目标能力 hx 均未实现 (现为 west 形态 +
       schema 编译器)。BOM 保持 candidate
     date: "2026-12-28"
+  - check: EdgeC main 524e3420 全量 CI + 合并序列 (2026-12-29)
+    result: pass
+    evidence: >-
+      2026-12-29 按 Gemini 复审合并序列: #658 合入 main 61d0e0d4;
+      #659 修注释口径 4,368 (-480) rebase 后 ci:full 全绿合入 7421b503;
+      #660 补 ACL/tier 真实规则负例、rebase 后首轮 gate parity 红
+      (check_dcu 未同步 ci.yml) 已修复, ci:full 全绿合入 524e3420;
+      main push CI run 52414799254/52414799277 completed success。
+      上方 f43a915b CI fail 记录为历史, 已被本条取代
+    date: "2026-12-29"
+  - check: eureka hx sync 合入 (PR #4)
+    result: pass
+    evidence: >-
+      2026-12-29 eureka PR #4 amend 补 DCO Signed-off-by + sync.txt
+      局部 sync 说明, force-push 402d9c0; CI 51 pass (macOS 3.13
+      两次 15 分钟超时 cancelled, 重跑后过), 合入 main c5b84ad2。
+      Phase 0 出口仍未全达: hx 无 build、未进 EdgeC CI、CBB 求解等
+      未实现, 见上方 fail 记录, 不因 BOM released 而宣称达成
+    date: "2026-12-29"
 notes: >-
-  Phase 0 首期联合 BOM, status=candidate 如实: 只钉 EdgeC main 与
-  cbb-foundation-codec 一条组件; modular-001 冻结, MCU 面不入本期。
+  Phase 0 首期联合 BOM, 2026-12-29 签 verified (schema 状态 released): 钉 EdgeC main
+  524e3420 与 cbb-foundation-codec/cbb-edge-dcu 两条组件;
+  modular-001 冻结, MCU 面不入本期; Phase 0 出口未全达如实保留。
