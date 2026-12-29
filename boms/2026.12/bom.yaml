@@ -1,7 +1,7 @@
 id: bom-2026.12
 version: "2026.12"
 status: released
-date: "2026-12-28"
+date: "2026-12-29"
 pins:
   - repo: https://github.com/cautonwong/EdgeC
     commit: 524e3420ebf135590bd918e51ddd195cedc87d52
@@ -36,7 +36,9 @@ verification:
       (x86_64_release/x86_64_trimmed/arm64/WebUI Acceptance/Formal Verification/
       Analyze x4/CI Tier Planner)、4 failure (Build & Test x86_64、
       x86_64_asan、x86_64_tsan、x86_64_ubsan)、5 skipped。
-      CI 未全绿, 本 BOM 保持 candidate, 不得按已发布组合引用
+      CI 未全绿, 本 BOM 保持 candidate, 不得按已发布组合引用。
+      【已被 524e3420 覆盖】本条为 f43a915b 时点的历史 fail, 已被
+      524e3420 全量 CI pass 取代 (见下方 2026-12-29 记录), 保留作历史
     date: "2026-12-28"
   - check: module-registry verify_registry.py
     result: pass
