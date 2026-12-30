@@ -4,45 +4,45 @@ status: released
 date: "2026-12-30"
 pins:
   - repo: https://github.com/cautonwong/EdgeC
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
     role: linux-ecosystem-source
 components:
   - cbb: cbb-foundation-codec
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
   - cbb: cbb-edge-dcu
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
   - cbb: cbb-domain-common
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
   - cbb: cbb-edge-components
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
   - cbb: cbb-edge-infra
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
   - cbb: cbb-edge-assembly
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
   - cbb: cbb-edge-iems
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
   - cbb: cbb-dlt698-codec
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
   - cbb: cbb-dlms-cosem-codec
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
   - cbb: cbb-modbus-codec
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
   - cbb: cbb-wal-ring-store
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
   - cbb: cbb-ota-state-machine
     version: "2026.12"
-    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
 overrides: []
 verification:
   - check: EdgeC main pin 回读
@@ -234,9 +234,23 @@ verification:
       compat-matrix、examples/manifest.yml 同步钉此 commit;
       main push CI 结果以回读为准; 上方 2969c0d7 记录为上一钉版历史, 已被本条取代
     date: "2026-12-30"
+  - check: EdgeC main f20332a9 repin 回读 (#677/#678 合入)
+    result: pass
+    evidence: >-
+      2026-12-30 repin: #677 ci:full 全绿后合入
+      471458eb9b0bf51b9532c0cbfa978f3ae0eeeb62; #678 补 e2e broker
+      线程异常汇总与 i64 5e18 向量 (0x9182 及 5e18-1), Formal
+      property count 同步 1128->1136 后 ci:full 全绿, 合入
+      f20332a96157169b2c3a1a6f413ceb59cd398eb6; main push
+      EdgeOS CI/CD Pipeline 与 CodeQL 均 completed success,
+      check-runs 19 项: 15 success、4 skipped、0 failure。
+      BOM pin 与 12 组件 release、compat-matrix、
+      examples/manifest.yml 同步钉此 commit; 上方 58d8ac08
+      记录为上一钉版历史, 已被本条取代
+    date: "2026-12-30"
 notes: >-
   Phase 0 首期联合 BOM, 2026-12-29 签 verified (schema 状态 released),
-  2026-12-30 repin 至 EdgeC main 58d8ac08686ffa3e52ab6a1b592333abfbb2345f:
+  2026-12-30 repin 至 EdgeC main f20332a96157169b2c3a1a6f413ceb59cd398eb6:
   钉 12 条组件 (2026.12): cbb-foundation-codec/cbb-domain-common/
   cbb-edge-components/cbb-edge-infra/cbb-edge-assembly/
   cbb-edge-dcu/cbb-edge-iems/cbb-dlt698-codec/cbb-dlms-cosem-codec/
