@@ -18,6 +18,6 @@ provides:
 requires: []
 releases:
   - version: "2026.12"
-    commit: cfb623c5910d63dba61c50f9381ddeb24f116e97
+    commit: 2969c0d733dad2b00759b55632afd700d8a296c3
     status: released
     date: "2026-12-29"

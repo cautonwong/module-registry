@@ -1,33 +1,33 @@
 id: bom-2026.12
 version: "2026.12"
 status: released
-date: "2026-12-29"
+date: "2026-12-30"
 pins:
   - repo: https://github.com/cautonwong/EdgeC
-    commit: cfb623c5910d63dba61c50f9381ddeb24f116e97
+    commit: 2969c0d733dad2b00759b55632afd700d8a296c3
     role: linux-ecosystem-source
 components:
   - cbb: cbb-foundation-codec
     version: "2026.12"
-    commit: cfb623c5910d63dba61c50f9381ddeb24f116e97
+    commit: 2969c0d733dad2b00759b55632afd700d8a296c3
   - cbb: cbb-edge-dcu
     version: "2026.12"
-    commit: cfb623c5910d63dba61c50f9381ddeb24f116e97
+    commit: 2969c0d733dad2b00759b55632afd700d8a296c3
   - cbb: cbb-domain-common
     version: "2026.12"
-    commit: cfb623c5910d63dba61c50f9381ddeb24f116e97
+    commit: 2969c0d733dad2b00759b55632afd700d8a296c3
   - cbb: cbb-edge-components
     version: "2026.12"
-    commit: cfb623c5910d63dba61c50f9381ddeb24f116e97
+    commit: 2969c0d733dad2b00759b55632afd700d8a296c3
   - cbb: cbb-edge-infra
     version: "2026.12"
-    commit: cfb623c5910d63dba61c50f9381ddeb24f116e97
+    commit: 2969c0d733dad2b00759b55632afd700d8a296c3
   - cbb: cbb-edge-assembly
     version: "2026.12"
-    commit: cfb623c5910d63dba61c50f9381ddeb24f116e97
+    commit: 2969c0d733dad2b00759b55632afd700d8a296c3
   - cbb: cbb-edge-iems
     version: "2026.12"
-    commit: cfb623c5910d63dba61c50f9381ddeb24f116e97
+    commit: 2969c0d733dad2b00759b55632afd700d8a296c3
 overrides: []
 verification:
   - check: EdgeC main pin 回读
@@ -195,9 +195,20 @@ verification:
       上方 845cf571 记录为上一钉版历史, 已被本条取代。
       main push CI 结果以回读为准
     date: "2026-12-29"
+  - check: EdgeC main 2969c0d7 repin 回读 (#671/#670/#669 合入)
+    result: pass
+    evidence: >-
+      2026-12-30 repin: #671 合入 main 50afe9b9、#670 合入 3fedc7b8、
+      #669 合入 2969c0d733dad2b00759b55632afd700d8a296c3;
+      main 全量 CI (EdgeOS CI/CD Pipeline attempt 2 + CodeQL) completed
+      success, check-runs 20 项: 16 success、4 skipped、0 failure
+      (attempt 1 因连续合并 concurrency 取消, 重跑后全绿, 非竞态红)。
+      BOM pin 与 7 组件 release、examples/manifest.yml 同步钉此 commit;
+      上方 cfb623c5 记录为上一钉版历史, 已被本条取代
+    date: "2026-12-30"
 notes: >-
   Phase 0 首期联合 BOM, 2026-12-29 签 verified (schema 状态 released),
-  同日 repin 至 EdgeC main cfb623c5910d63dba61c50f9381ddeb24f116e97:
+  2026-12-30 repin 至 EdgeC main 2969c0d733dad2b00759b55632afd700d8a296c3:
   钉 7 条组件 (2026.12): cbb-foundation-codec/cbb-domain-common/
   cbb-edge-components/cbb-edge-infra/cbb-edge-assembly/
   cbb-edge-dcu/cbb-edge-iems, 依赖图见各 registry 条目 requires;
