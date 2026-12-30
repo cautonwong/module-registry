@@ -1,0 +1,17 @@
+id: cbb-wal-ring-store
+name: WAL ring store
+kind: shared
+description: >-
+  冻结曲线/事件掉电安全循环存储（EdgeC PR #674）：96B 帧、单调 seq、恢复扫描，wal_block 消费者端口，逐字节截断故障注入全扫。候选登记：pin 为 PR head，合入后 repin 转 released。
+license: Apache-2.0
+source:
+  repo: https://github.com/cautonwong/EdgeC
+  path: components/wal_ring_store
+provides:
+  - wal-ring-store
+requires: []
+releases:
+  - version: "2026.12-candidate"
+    commit: 5eeb50709533e1166dbd3e970242383b76702688
+    status: candidate
+    date: "2026-12-30"

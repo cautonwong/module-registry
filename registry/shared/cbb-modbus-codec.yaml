@@ -1,0 +1,18 @@
+id: cbb-modbus-codec
+name: Modbus codec
+kind: shared
+description: >-
+  Modbus RTU/TCP 编解码+字节序/定点寄存器解码，从 foundation edge_codec 剥离（EdgeC PR #676），黄金向量+fuzz。候选登记：pin 为 PR head，合入后 repin 转 released。
+license: Apache-2.0
+source:
+  repo: https://github.com/cautonwong/EdgeC
+  path: components/modbus_codec
+provides:
+  - modbus-codec
+requires:
+  - cbb-foundation-codec
+releases:
+  - version: "2026.12-candidate"
+    commit: dc6eb571f33070c33c43fce5537bda14c3ffa425
+    status: candidate
+    date: "2026-12-30"
