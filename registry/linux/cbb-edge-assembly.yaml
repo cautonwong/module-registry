@@ -27,6 +27,6 @@ requires:
   - cbb-edge-infra
 releases:
   - version: "2026.12"
-    commit: f20332a96157169b2c3a1a6f413ceb59cd398eb6
+    commit: c576f4b6edb47f0d8f00730311e1ce090c0fc45f
     status: released
     date: "2026-12-29"
