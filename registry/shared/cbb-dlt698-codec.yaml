@@ -2,7 +2,7 @@ id: cbb-dlt698-codec
 name: DL/T 698.45 codec
 kind: shared
 description: >-
-  DL/T 698.45 帧/HCS/FCS/A-XDR 编解码，从 foundation edge_codec 原样剥离（EdgeC PR #676），纯 C 零堆、消费者端口，黄金向量+畸形包 fuzz。候选登记：pin 为 PR head，合入 main 后 repin 并转 released；不进 released BOM。
+  DL/T 698.45 帧/HCS/FCS/A-XDR 编解码，从 foundation edge_codec 原样剥离（EdgeC PR #676），纯 C 零堆、消费者端口，黄金向量+畸形包 fuzz。已合入 EdgeC main，released。
 license: Apache-2.0
 source:
   repo: https://github.com/cautonwong/EdgeC
@@ -12,7 +12,7 @@ provides:
 requires:
   - cbb-foundation-codec
 releases:
-  - version: "2026.12-candidate"
-    commit: dc6eb571f33070c33c43fce5537bda14c3ffa425
-    status: candidate
+  - version: "2026.12"
+    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    status: released
     date: "2026-12-30"

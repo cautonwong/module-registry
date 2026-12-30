@@ -2,7 +2,7 @@ id: cbb-ota-state-machine
 name: OTA state machine
 kind: shared
 description: >-
-  OTA 镜像校验门/A/B 槽位/trial boot/看门狗回滚判定状态机（EdgeC PR #674），失败路径全覆盖，digest only 无签名信任根（产品决策）。候选登记：pin 为 PR head，合入后 repin 转 released。
+  OTA 镜像校验门/A/B 槽位/trial boot/看门狗回滚判定状态机（EdgeC PR #674），失败路径全覆盖，digest only 无签名信任根（产品决策）。已合入 EdgeC main，released。
 license: Apache-2.0
 source:
   repo: https://github.com/cautonwong/EdgeC
@@ -11,7 +11,7 @@ provides:
   - ota-state-machine
 requires: []
 releases:
-  - version: "2026.12-candidate"
-    commit: 5eeb50709533e1166dbd3e970242383b76702688
-    status: candidate
+  - version: "2026.12"
+    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    status: released
     date: "2026-12-30"

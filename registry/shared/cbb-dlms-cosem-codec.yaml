@@ -2,7 +2,7 @@ id: cbb-dlms-cosem-codec
 name: DLMS/COSEM codec
 kind: shared
 description: >-
-  DLMS HDLC/APDU/GBT/安全与 scaler_unit 定点换算，从 foundation edge_codec 剥离（EdgeC PR #676），对齐语义字典，黄金向量+fuzz。候选登记：pin 为 PR head，合入后 repin 转 released。
+  DLMS HDLC/APDU/GBT/安全与 scaler_unit 定点换算，从 foundation edge_codec 剥离（EdgeC PR #676），对齐语义字典，黄金向量+fuzz。已合入 EdgeC main，released。
 license: Apache-2.0
 source:
   repo: https://github.com/cautonwong/EdgeC
@@ -12,7 +12,7 @@ provides:
 requires:
   - cbb-foundation-codec
 releases:
-  - version: "2026.12-candidate"
-    commit: dc6eb571f33070c33c43fce5537bda14c3ffa425
-    status: candidate
+  - version: "2026.12"
+    commit: 58d8ac08686ffa3e52ab6a1b592333abfbb2345f
+    status: released
     date: "2026-12-30"

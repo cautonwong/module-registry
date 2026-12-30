@@ -21,7 +21,7 @@ trap 'rm -rf "$TMP"' EXIT
 
 fail() { echo "hx_cbb_check: FAIL: $*" >&2; exit 1; }
 
-# --- 正例: 真账本 bom-2026.12 必须解出全部七条组件 (多 CBB 依赖图:
+# --- 正例: 真账本 bom-2026.12 必须解出全部十二条组件 (多 CBB 依赖图:
 # foundation-codec/domain-common 为根, components->foundation,
 # infra->foundation+components, assembly->components+infra,
 # dcu/iems->foundation+domain-common+components+infra+assembly),
@@ -29,7 +29,7 @@ fail() { echo "hx_cbb_check: FAIL: $*" >&2; exit 1; }
 "$HX" cbb resolve --registry "$ROOT" --bom 2026.12 >"$TMP/resolution.yaml" \
   || fail "real ledger resolve failed"
 cat "$TMP/resolution.yaml"
-for cbb in cbb-edge-dcu cbb-edge-iems cbb-foundation-codec cbb-domain-common cbb-edge-components cbb-edge-infra cbb-edge-assembly; do
+for cbb in cbb-edge-dcu cbb-edge-iems cbb-foundation-codec cbb-domain-common cbb-edge-components cbb-edge-infra cbb-edge-assembly cbb-dlt698-codec cbb-dlms-cosem-codec cbb-modbus-codec cbb-wal-ring-store cbb-ota-state-machine; do
   grep -q "cbb: $cbb" "$TMP/resolution.yaml" \
     || fail "resolution missing $cbb"
 done
@@ -40,9 +40,9 @@ print(re.search(r"commit: ([0-9a-f]{40})", text).group(1))
 PY
 )
 COUNT=$(grep -c "commit: $PIN" "$TMP/resolution.yaml" || true)
-[ "$COUNT" -eq 7 ] \
-  || fail "expected all 7 components at BOM pin $PIN, found $COUNT"
-echo "hx_cbb_check: real ledger resolve OK (7 CBBs: dcu+iems+foundation-codec+domain-common+components+infra+assembly @ $PIN)"
+[ "$COUNT" -eq 12 ] \
+  || fail "expected all 12 components at BOM pin $PIN, found $COUNT"
+echo "hx_cbb_check: real ledger resolve OK (12 CBBs: dcu+iems+foundation-codec+domain-common+components+infra+assembly+dlt698/dlms-cosem/modbus-codec+wal-ring-store+ota-state-machine @ $PIN)"
 
 # --- 负例通用: 复制账本到临时 fixture, 打补丁后求解必须失败且报错含期望串 ---
 expect_red() {
@@ -64,40 +64,6 @@ make_fixture() {
   mkdir -p "$dest"
   cp -r "$ROOT/registry" "$ROOT/boms" "$dest/"
 }
-
-# --- 候选 CBB 正例: stage9 五个 candidate (proto/wal/ota, pin PR head,
-# 未合入不进 released BOM) 在 fixture BOM 中必须与 released 七条一起
-# 解出 12 条依赖图 ---
-make_fixture "$TMP/candidate"
-python3 - "$TMP/candidate" <<'PY'
-import pathlib, re, sys
-root = pathlib.Path(sys.argv[1])
-bom = root / "boms/2026.12/bom.yaml"
-text = bom.read_text(encoding="utf-8")
-add = ""
-for cid in ("cbb-dlt698-codec", "cbb-dlms-cosem-codec", "cbb-modbus-codec",
-            "cbb-wal-ring-store", "cbb-ota-state-machine"):
-    entry = (root / f"registry/shared/{cid}.yaml").read_text(encoding="utf-8")
-    commit = re.search(r"commit: ([0-9a-f]{40})", entry).group(1)
-    assert "status: candidate" in entry, cid
-    add += (f"  - cbb: {cid}\n    version: \"2026.12-candidate\"\n"
-            f"    commit: {commit}\n")
-assert "overrides: []\n" in text
-bom.write_text(text.replace("overrides: []\n", add + "overrides: []\n", 1),
-               encoding="utf-8")
-PY
-"$HX" cbb resolve --registry "$TMP/candidate" --bom 2026.12 \
-  >"$TMP/candidate-resolution.yaml" \
-  || fail "candidate ledger resolve failed"
-for cbb in cbb-dlt698-codec cbb-dlms-cosem-codec cbb-modbus-codec \
-           cbb-wal-ring-store cbb-ota-state-machine; do
-  grep -q "cbb: $cbb" "$TMP/candidate-resolution.yaml" \
-    || fail "candidate resolution missing $cbb"
-done
-CAND_COUNT=$(grep -c "^- cbb: " "$TMP/candidate-resolution.yaml" || true)
-[ "$CAND_COUNT" -eq 12 ] \
-  || fail "expected 12 resolved entries (7 released + 5 candidate), found $CAND_COUNT"
-echo "hx_cbb_check: candidate resolve OK (5 stage9 candidates + 7 released, entries=$CAND_COUNT)"
 
 # 菱形依赖硬阻断
 make_fixture "$TMP/diamond"
