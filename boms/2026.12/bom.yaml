@@ -291,7 +291,9 @@ verification:
       (共享库/systemd/配置/LICENSE+SBOM 进包、打包门禁)、F 文档对账 #683
       (rebase 同步 formal sync/property_count、守卫 91、自测 214/74;
       Gemini 三批 LGTM, ci:full 全绿) 合入 37bb05664f3132ff73cdcabaa1adbd28ff491303;
-      main push check-runs 4 项: skipped 0, success 4。
+      main push check-runs 19 项: skipped 4, success 15
+      (x86_64 首跑 acceptance exit 3 抖动, 重跑失败 job 后全绿;
+      E/D 合入点 4d57ec79 同口径 19 项 success 15/skipped 4)。
       BOM pin 与 12 组件 release、compat-matrix、
       examples/manifest.yml 同步钉此 commit;
       上方 ec7050f6 记录为上一钉版历史, 已被本条取代
