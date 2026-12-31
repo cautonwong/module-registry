@@ -290,7 +290,7 @@ verification:
       9 真 race 修复、formal strict、守卫/CODEOWNERS)、D 发布链 #682
       (共享库/systemd/配置/LICENSE+SBOM 进包、打包门禁)、F 文档对账 #683
       (rebase 同步 formal sync/property_count、守卫 91、自测 214/74;
-      Gemini 三批 LGTM, ci:full 全绿) 合入 a1f8c57271e9d9624c42876d8298e3e43a7d4be6;
+      Gemini 三批 LGTM, ci:full 全绿) 合入 37bb05664f3132ff73cdcabaa1adbd28ff491303;
       main push check-runs 19 项: skipped 4, success 15
       (x86_64 首跑 acceptance exit 3 抖动, 重跑失败 job 后全绿;
       E/D 合入点 4d57ec79 同口径 19 项 success 15/skipped 4)。
