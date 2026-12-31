@@ -306,7 +306,7 @@ verification:
       真跑) 与 H 批 #686 (#173 看板真遥测、#401 DCU 指标、#408 手册、
       #415 router 注入、#569 Tailwind 4、僵尸槽回收/轮转游标;
       Gemini 两批 LGTM, ci:full 全绿) 合入 a1f8c57271e9d9624c42876d8298e3e43a7d4be6;
-      main push check-runs total=6 success=6。
+      main push check-runs total=21 skipped=3 success=18。
       BOM pin 与 12 组件 release、compat-matrix、
       examples/manifest.yml 同步钉此 commit;
       上方 37bb0566 记录为上一钉版历史, 已被本条取代
