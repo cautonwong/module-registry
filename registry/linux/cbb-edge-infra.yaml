@@ -27,6 +27,6 @@ requires:
   - cbb-edge-components
 releases:
   - version: "2026.12"
-    commit: a1f8c57271e9d9624c42876d8298e3e43a7d4be6
+    commit: ada17287bdd973a89fab35981bce8f31af9f6817
     status: released
     date: "2026-12-29"
