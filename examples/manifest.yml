@@ -11,7 +11,7 @@ manifest:
   projects:
     - name: EdgeC
       remote: cautonwong
-      revision: 13d3d855fb3156aeb9150b05a4655427d891178a
+      revision: ed7deb2f69d47474428eea1cb424ff716e5187e4
       path: EdgeC
   self:
     path: module-registry
